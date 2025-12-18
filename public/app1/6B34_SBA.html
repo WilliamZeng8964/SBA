@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>校際中國象棋比賽 - UI 版</title>
+  <style>
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'Helvetica Neue', Arial; padding: 20px; background: #f7fafc; color:#0f172a }
+    h1 { margin-top: 0 }
+    .card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(2,6,23,0.06); margin-bottom: 16px }
+    label { display:block; margin:8px 0 4px }
+    input[type=text], input[type=number], select { width:100%; padding:8px; border:1px solid #e6edf3; border-radius:6px }
+    .row { display:flex; gap:8px }
+    .col { flex:1 }
+    .players { margin-top:8px; }
+    .player-row { display:flex; gap:8px; align-items:center; margin-bottom:6px }
+    .muted { color:#6b7280 }
+    button { background:#0369a1; color:white; padding:8px 12px; border-radius:6px; border:0; cursor:pointer }
+    button.secondary { background:#64748b }
+    .match { border:1px dashed #e2e8f0; padding:8px; border-radius:6px; margin-bottom:8px }
+    .round-title { margin:12px 0 8px }
+    .winner { font-weight:700; color:#065f46 }
+    .controls { display:flex; gap:8px; margin-top:12px }
+    .center { text-align:center }
+    @media (min-width:900px) { .row.split { display:flex } }
+  </style>
+</head>
+<body>
+  <h1>校際中國象棋比賽 🏆</h1>
+  <div class="card" id="setupCard">
+    <h2>設定參賽隊伍與選手</h2>
+    <label>參賽學校數量</label>
+    <div class="row">
+      <input id="schoolCount" type="number" min="1" placeholder="輸入學校數量，例如 3" />
+      <button id="createSchoolsBtn">建立學校輸入</button>
+      <button id="resetBtn" class="secondary">重設</button>
+    </div>
+    <div id="schoolsContainer" style="margin-top:12px"></div>
+    <div style="margin-top:12px">
+      <button id="generateBracketBtn">生成對陣表</button>
+    </div>
+    <p class="muted">說明：每所學校最多可派出 2 位選手，可標記「種子」以避免首輪種子相遇。</p>
+  </div>
+
+  <div class="card" id="bracketCard" style="display:none">
+    <h2>對陣表</h2>
+    <div id="roundsContainer"></div>
+    <div class="controls">
+      <button id="advanceRoundBtn">晉級到下一輪</button>
+      <button id="autoAdvanceBtn" class="secondary">自動全部進行 (模擬隨機勝者)</button>
+      <button id="downloadBtn" class="secondary">匯出結果 (文字檔)</button>
+    </div>
+    <div id="championArea" style="margin-top:12px"></div>
+  </div>
+
+  <script src="6B34_SBA.js"></script>
+</body>
+</html>
